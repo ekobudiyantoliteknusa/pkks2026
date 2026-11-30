@@ -65,76 +65,6 @@
 </head>
 <body class="bg-gradient-to-br from-slate-50 via-indigo-50/40 to-teal-50/50 text-slate-800 antialiased selection:bg-indigo-600 selection:text-white flex flex-col min-h-screen relative overflow-x-hidden">
 
-    <!-- ========================================================================= -->
-    <!-- SPLASH SCREEN / INTRO: Loading 3.. 2.. 1.. Click to Enter                -->
-    <!-- ========================================================================= -->
-    <div id="splashScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-between p-6 bg-slate-950 text-white transition-all duration-700 select-none overflow-hidden">
-        <!-- Dekorasi Ambient Cahaya Neon Elegan -->
-        <div class="absolute -top-32 -left-32 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
-        <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <!-- Tombol Lewati Cepat di Pojok Kanan Atas -->
-        <div class="w-full max-w-md flex justify-end z-10">
-            <button onclick="enterApp()" class="text-xs text-slate-400 hover:text-white px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 backdrop-blur-md transition cursor-pointer flex items-center gap-1.5">
-                <span>Lewati</span>
-                <i data-lucide="chevrons-right" class="w-3.5 h-3.5"></i>
-            </button>
-        </div>
-
-        <!-- Konten Tengah: Logo & Identitas PKKS -->
-        <div class="flex flex-col items-center text-center z-10 my-auto max-w-md px-4">
-            <!-- Box Logo dengan Animasi Glow & Pulse -->
-            <div class="relative mb-6">
-                <div class="absolute -inset-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-indigo-500 rounded-3xl blur-md opacity-70 animate-pulse"></div>
-                <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl sm:rounded-3xl bg-slate-900/90 border border-white/20 p-3 shadow-2xl flex items-center justify-center backdrop-blur-xl">
-                    <img src="logo.png" onerror="handleLogoError(this)" alt="Logo SLBN 2 Pemalang" class="w-full h-full object-contain drop-shadow-md">
-                </div>
-            </div>
-
-            <!-- Identitas Teks -->
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-emerald-300 mb-3 backdrop-blur-md">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                Penilaian Kinerja Kepala Sekolah • 2026
-            </div>
-
-            <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2 leading-tight">
-                SLB Negeri 2 Pemalang
-            </h1>
-
-            <p class="text-xs sm:text-sm text-indigo-200/80 mb-8 max-w-xs leading-relaxed">
-                Portal Portofolio Digital Bukti Fisik Manajerial & Supervisi
-            </p>
-
-            <!-- Countdown Container & Tombol Click to Enter -->
-            <div class="min-h-[85px] flex flex-col items-center justify-center">
-                <!-- Status Loading Hitung Mundur 3.. 2.. 1.. -->
-                <div id="splashCountdownArea" class="flex flex-col items-center gap-2 transition-all duration-300">
-                    <div class="text-xs text-indigo-300/80 tracking-widest uppercase font-semibold flex items-center gap-2">
-                        <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin text-emerald-400"></i>
-                        <span>Memuat Dokumen</span>
-                    </div>
-                    <div id="splashCountdownNumber" class="font-display text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-indigo-400 tracking-widest transition-all duration-300">
-                        3...
-                    </div>
-                </div>
-
-                <!-- Tombol Click to Enter (Muncul setelah hitung mundur selesai) -->
-                <button id="splashEnterBtn" 
-                        onclick="enterApp()" 
-                        class="hidden opacity-0 translate-y-3 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-600 to-indigo-600 hover:from-emerald-400 hover:to-indigo-500 text-white font-display font-bold text-sm sm:text-base shadow-xl shadow-teal-500/25 hover:shadow-2xl hover:scale-105 active:scale-95 cursor-pointer transition-all duration-300 flex items-center gap-2.5 border border-white/20">
-                    <span>Click to Enter</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4 text-emerald-200"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- Footer Splash Screen -->
-        <div class="text-center z-10 text-[11px] text-slate-400 pb-2">
-            <span>created by <strong class="text-slate-200 font-semibold">Mohammad Trihatmodjo</strong> • SLB Negeri 2 Pemalang 2026</span>
-        </div>
-    </div>
-
     <!-- Dekorasi Ambient Warna Kreatif di Latar Belakang -->
     <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
         <div class="absolute -top-24 -left-24 w-96 h-96 bg-emerald-300/20 rounded-full blur-3xl"></div>
@@ -1228,69 +1158,7 @@
             }
         });
 
-        /* =========================================================================
-           LOGIKA SPLASH SCREEN (Hitung Mundur 3... 2... 1... Click to Enter)
-           ========================================================================= */
-        let countdownValue = 3;
-        let countdownTimer = null;
-
-        function startSplashCountdown() {
-            const countdownEl = document.getElementById('splashCountdownNumber');
-            const countdownArea = document.getElementById('splashCountdownArea');
-            const enterBtn = document.getElementById('splashEnterBtn');
-            const splash = document.getElementById('splashScreen');
-
-            if (!countdownEl || !enterBtn || !splash) return;
-
-            countdownTimer = setInterval(() => {
-                countdownValue--;
-                if (countdownValue > 0) {
-                    countdownEl.textContent = `${countdownValue}...`;
-                    countdownEl.classList.add('scale-110');
-                    setTimeout(() => countdownEl.classList.remove('scale-110'), 200);
-                } else {
-                    clearInterval(countdownTimer);
-                    // Sembunyikan angka hitung mundur
-                    countdownArea.classList.add('opacity-0', 'scale-90');
-                    setTimeout(() => {
-                        countdownArea.classList.add('hidden');
-                        // Munculkan tombol Click to Enter dengan animasi halus
-                        enterBtn.classList.remove('hidden');
-                        setTimeout(() => {
-                            enterBtn.classList.remove('opacity-0', 'translate-y-3');
-                            enterBtn.classList.add('opacity-100', 'translate-y-0');
-                        }, 50);
-                    }, 250);
-                }
-            }, 850);
-        }
-
-        function enterApp() {
-            const splash = document.getElementById('splashScreen');
-            if (!splash) return;
-            if (countdownTimer) clearInterval(countdownTimer);
-
-            splash.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
-            setTimeout(() => {
-                splash.style.display = 'none';
-                if (window.lucide) {
-                    lucide.createIcons();
-                }
-            }, 600);
-        }
-
-        // Navigasi keyboard: Tekan Enter atau Spasi untuk langsung masuk
-        window.addEventListener('keydown', (e) => {
-            const splash = document.getElementById('splashScreen');
-            if (splash && splash.style.display !== 'none' && !splash.classList.contains('pointer-events-none')) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    enterApp();
-                }
-            }
-        });
-
         document.addEventListener('DOMContentLoaded', () => {
-            startSplashCountdown();
             renderTabs();
             renderContent();
         });
